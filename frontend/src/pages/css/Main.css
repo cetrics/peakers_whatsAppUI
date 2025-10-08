@@ -1,0 +1,646 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 450px;
+  border-right: 1px solid #ddd;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 75px;
+  background: white;
+  color: black;
+  font-weight: bold;
+  padding: 0 15px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.new-chat-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.new-chat-icon .chat-bubble {
+  font-size: 24px;
+  transform: scaleX(-1) rotate(180deg); /* flip horizontally + rotate */
+}
+
+.new-chat-icon .plus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px; /* smaller than bubble */
+  background: white; /* optional: to mimic real WhatsApp icon */
+  border-radius: 50%;
+}
+
+.icon {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.icon:hover,
+.new-chat-icon:hover {
+  color: #075e54; /* WhatsApp green on hover */
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.chat-item:hover {
+  background: #ededed;
+}
+
+.chat-item.active {
+  background: #ededed;
+}
+
+.chat-name {
+  font-weight: bold;
+}
+
+.chat-preview {
+  font-size: 0.9em;
+  color: gray;
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Push main header actions to the right */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.main-header-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.chat-info h3 {
+  margin-bottom: 5px;
+}
+
+.chat-window {
+  flex: 1;
+  padding: 15px;
+  background: #ece5dd;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  max-width: 60%;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 5px 0;
+}
+
+.message.sent {
+  background: #dcf8c6;
+  align-self: flex-end;
+}
+
+.message.received {
+  background: #fff;
+  align-self: flex-start;
+  border: 1px solid #ddd;
+}
+
+/* Input */
+.chat-input {
+  display: flex;
+  justify-content: center; /* center the inner container */
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background: #ece5dd;
+}
+
+.chat-input-inner {
+  display: flex;
+  align-items: center;
+  width: 97%; /* leave space on the sides */
+  max-width: 1100px; /* optional, to keep it neat on wide screens */
+  padding: 10px;
+  background: white;
+  border-radius: 30px; /* round the edges */
+  border: 1px solid #ddd; /* subtle border */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* optional, soft shadow */
+}
+
+.chat-input-inner input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  height: 40px; /* Set a specific height */
+}
+
+/* Target only the send button in chat input */
+.chat-input-inner > button {
+  margin-left: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: black;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.chat-input-inner > button:hover {
+  background: #0a7267;
+}
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  margin: 8px 10px; /* spacing from edges */
+  border-radius: 20px; /* rounded corners */
+  background: #ededed; /* white container */
+  border: 1px solid #ddd; /* subtle border */
+}
+
+.sidebar-search .search-icon {
+  margin-right: 8px;
+  font-size: 16px;
+  color: gray;
+}
+
+.sidebar-search input {
+  flex: 1;
+  border: none; /* remove default border */
+  outline: none; /* remove blue outline */
+  font-size: 14px;
+  background: transparent; /* blend with container */
+  height: 35px;
+}
+/* Left Navigation Sidebar */
+.nav-sidebar {
+  width: 72px;
+  background: #ededed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.nav-icon {
+  font-size: 24px;
+  margin: 20px 0;
+  color: #54656f;
+  cursor: pointer;
+}
+
+.nav-icon:hover {
+  color: #54656f; /* WhatsApp green */
+}
+/* Profile icon (avatar) */
+/* Push only the Settings icon to the bottom */
+.nav-icon.settings {
+  margin-top: 375px; /* pushes it down */
+}
+
+/* Make profile picture hug just below Settings */
+.nav-avatar {
+  font-size: 40px;
+  margin-top: -5px; /* small space under settings */
+  color: #54656f;
+  cursor: pointer;
+}
+.chat-icon {
+  font-size: 22px;
+  margin: 0 10px;
+  color: #54656f;
+  cursor: pointer;
+}
+
+.chat-icon:hover {
+  color: #075e54; /* WhatsApp green */
+}
+
+/* Emoji Picker Styles */
+.emoji-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.emoji-picker {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  z-index: 1000;
+}
+
+/* Ensure emoji picker has proper styling */
+.epr-main {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Override any dark theme styles */
+.epr-dark-theme {
+  display: none !important;
+}
+
+.epr-light-theme {
+  display: block !important;
+}
+
+/* Remove green backgrounds from emojis */
+.emoji-picker button.epr-btn,
+.emoji-picker button[class*="epr_"],
+.emoji-picker .epr-cat-btn,
+.emoji-picker .epr-emoji,
+.emoji-picker .epr-emoji-native {
+  background-color: transparent !important;
+}
+
+/* But keep white background for main containers */
+.emoji-picker .epr-main,
+.emoji-picker .epr-header,
+.emoji-picker .epr-search-container,
+.emoji-picker .epr-body,
+.emoji-picker .epr-emoji-category-label,
+.emoji-picker .epr-emoji-category-content,
+.emoji-picker .epr-category-nav {
+  background-color: white !important;
+}
+
+/* Remove green from hover states for category buttons */
+.emoji-picker button.epr-btn:hover,
+.emoji-picker button[class*="epr_"]:hover,
+.emoji-picker .epr-cat-btn:hover {
+  background-color: #f5f5f5 !important;
+}
+
+/* Active state for category buttons */
+.emoji-picker button.epr-btn[aria-selected="true"],
+.emoji-picker button[class*="epr_"][aria-selected="true"],
+.emoji-picker .epr-cat-btn.epr-active {
+  background-color: #e8e8e8 !important;
+}
+
+/* Remove green from emoji hover states */
+.emoji-picker .epr-emoji:hover,
+.emoji-picker .epr-emoji-native:hover {
+  background-color: #f0f0f0 !important;
+}
+
+/* Search input styling */
+.emoji-picker .epr-search-container input {
+  background-color: white !important;
+  border: 1px solid #e0e0e0 !important;
+  color: #333 !important;
+}
+
+/* Main container styling */
+.emoji-picker .epr-main {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid #e0e0e0 !important;
+}
+/* Fix search input text alignment in emoji picker */
+.emoji-picker .epr-search-container {
+  position: relative;
+}
+
+.emoji-picker .epr-search-container input {
+  padding-left: 40px !important; /* Add space for the search icon */
+  background-color: white !important;
+  border: 1px solid #e0e0e0 !important;
+  color: #333 !important;
+}
+
+/* Ensure the search icon stays positioned properly */
+.emoji-picker .epr-icn-search {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 1 !important;
+  pointer-events: none !important; /* Make sure clicks go through to input */
+}
+
+/* Attachment Menu Styles */
+.attach-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.attach-menu {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  z-index: 1000;
+  min-width: 180px;
+  border: 1px solid #e0e0e0;
+}
+
+.attach-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.attach-menu-item:hover {
+  background-color: #f5f5f5;
+}
+
+.attach-icon {
+  font-size: 20px;
+  margin-right: 12px;
+  color: #54656f;
+}
+
+.attach-menu-item span {
+  font-size: 14px;
+  color: #111b21;
+  white-space: nowrap;
+}
+/* Exact WhatsApp Business Attachment Colors */
+.attach-icon.photos-icon {
+  color: #25d366 !important; /* Green - Photos & Videos */
+}
+
+.attach-icon.camera-icon {
+  color: #128c7e !important; /* Teal - Camera */
+}
+
+.attach-icon.document-icon {
+  color: #54656f !important; /* Gray - Document */
+}
+
+.attach-icon.audio-icon {
+  color: #54656f !important; /* Gray - Audio */
+}
+
+.attach-icon.location-icon {
+  color: #128c7e !important; /* Teal - Location */
+}
+
+.attach-icon.contact-icon {
+  color: #54656f !important; /* Gray - Contact */
+}
+
+.attach-icon.poll-icon {
+  color: #128c7e !important; /* Teal - Poll */
+}
+.message-input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  height: 45px;
+  font-size: 18px;
+  font-size: 1.1rem;
+}
+
+/* For emoji sizing specifically */
+.message-input {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji",
+    sans-serif;
+}
+/* Header Menu Styles - WhatsApp Business */
+.header-menu-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  z-index: 1000;
+  min-width: 240px;
+  border: 1px solid #e0e0e0;
+}
+
+.header-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.header-menu-item:hover {
+  background-color: #f5f5f5;
+}
+
+.header-menu-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 4px 0;
+}
+
+.menu-icon {
+  font-size: 18px;
+  margin-right: 12px;
+  color: #54656f;
+}
+
+.header-menu-item span {
+  font-size: 14px;
+  color: #111b21;
+}
+
+.header-menu-item.logout {
+  color: #ff3b30;
+}
+
+.header-menu-item.logout .menu-icon,
+.header-menu-item.logout span {
+  color: #ff3b30;
+}
+
+/* Main Header Actions */
+.main-header-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.header-icon {
+  font-size: 20px;
+  color: #54656f;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.header-icon:hover {
+  color: #075e54;
+}
+
+/* Main Header Menu */
+.main-header-menu-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.main-header-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  z-index: 1000;
+  min-width: 200px;
+  border: 1px solid #e0e0e0;
+}
+
+.main-header-menu .header-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.main-header-menu .header-menu-item:hover {
+  background-color: #f5f5f5;
+}
+
+.main-header-menu .header-menu-item span {
+  font-size: 14px;
+  color: #111b21;
+}
+
+.main-header-menu .header-menu-item.logout span {
+  color: #ff3b30;
+}
+
+.header-menu-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 4px 0;
+}
+
+/* Main Header Menu Icons */
+.main-header-menu .menu-icon {
+  font-size: 18px;
+  margin-right: 12px;
+  color: #54656f;
+}
+
+.main-header-menu .header-menu-item.logout .menu-icon {
+  color: #ff3b30;
+}
+
+/* Stretch panel below header on the right */
+.search-panel {
+  position: absolute;
+  top: 77px; /* height of main-header */
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  background: #fff;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.search-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.search-header h4 {
+  margin-left: 8px;
+  font-size: 20px;
+  font-weight: 300; /* thin */
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  margin: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 5px 10px;
+  height: 40px;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  flex: 1;
+  margin-left: 8px;
+}
+
+.search-hint {
+  padding: 15px;
+  color: #666;
+  font-size: 13px;
+}
+.close-icon {
+  font-weight: 100; /* lighter look */
+}
